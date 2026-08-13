@@ -1,42 +1,39 @@
 import { NextResponse } from "next/server";
-import { savePrediction } from "@/lib/db-service";
 
-/**
- * Backend API Route: Acts as a secure middleman between Frontend and ML Service
- */
+const ML_SERVICE_URL =
+  process.env.ML_SERVICE_URL || "http://127.0.0.1:8000";
+
+const ML_API_KEY =
+  process.env.ML_API_KEY || "super-secret-ml-key";
+
 export async function POST(req: Request) {
   try {
-    // 1. Get data from Frontend
     const body = await req.json();
-    
-    // 2. Send data securely to FastAPI ML Microservice
-    const mlResponse = await fetch("http://localhost:8000/predict", {
+
+    const response = await fetch(`${ML_SERVICE_URL}/predict`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        // Pass the Shared API Key for Authentication
-        "Authorization": `Bearer super-secret-ml-key`, 
+        Authorization: `Bearer ${ML_API_KEY}`,
       },
       body: JSON.stringify(body),
     });
 
-    if (!mlResponse.ok) {
-      throw new Error(`ML Service Error: ${mlResponse.statusText}`);
+    const data = await response.json();
+
+    if (!response.ok) {
+      return NextResponse.json(
+        { error: data?.detail || "Prediction failed" },
+        { status: response.status }
+      );
     }
 
-    const predictionData = await mlResponse.json();
-
-    // 3. Save result to MongoDB Database
-    // Note: 'mock-user-123' should be replaced with actual user ID from NextAuth later
-    await savePrediction("mock-user-123", body, predictionData);
-
-    // 4. Return result back to Frontend
-    return NextResponse.json(predictionData);
-    
-  } catch (error: any) {
+    return NextResponse.json(data);
+  } catch (error) {
     console.error("Prediction API Error:", error);
+
     return NextResponse.json(
-      { error: "Failed to process prediction" },
+      { error: "Unable to connect to ML service" },
       { status: 500 }
     );
   }
