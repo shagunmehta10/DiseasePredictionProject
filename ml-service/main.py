@@ -17,7 +17,10 @@ MODEL_PATH = os.path.join(BASE_DIR, "model.pkl")
 ENCODER_PATH = os.path.join(BASE_DIR, "label_encoder.pkl")
 COLUMNS_PATH = os.path.join(BASE_DIR, "columns.pkl")
 
-API_KEY = "super-secret-ml-key"
+API_KEY = os.getenv("ML_API_KEY")
+
+if not API_KEY:
+    raise RuntimeError("ML_API_KEY environment variable is not set")
 
 
 # ============================================================
