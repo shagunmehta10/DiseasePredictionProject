@@ -1,26 +1,101 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius: 0.75rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #fffaf5;
+  --foreground: #171717;
+
+  --card: #ffffff;
+  --card-foreground: #171717;
+
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+
+  /* Main orange */
+  --primary: #f97316;
+  --primary-foreground: #ffffff;
+
+  /* Light orange */
+  --secondary: #fff1e6;
+  --secondary-foreground: #171717;
+
+  --muted: #fff7f0;
+  --muted-foreground: #666666;
+
+  --accent: #ffeddc;
+  --accent-foreground: #171717;
+
+  --border: #f1d5bd;
+  --input: #f1d5bd;
+  --ring: #f97316;
+}
+
+.dark {
+  --background: #171717;
+  --foreground: #ffffff;
+
+  --card: #242424;
+  --card-foreground: #ffffff;
+
+  --popover: #242424;
+  --popover-foreground: #ffffff;
+
+  --primary: #fb923c;
+  --primary-foreground: #171717;
+
+  --secondary: #33251d;
+  --secondary-foreground: #ffffff;
+
+  --muted: #292929;
+  --muted-foreground: #cccccc;
+
+  --accent: #3a291e;
+  --accent-foreground: #ffffff;
+
+  --border: #454545;
+  --input: #454545;
+  --ring: #fb923c;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+  }
+
+  button {
+    cursor: pointer;
+  }
 }
