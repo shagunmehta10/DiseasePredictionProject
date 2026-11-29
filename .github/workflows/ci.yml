@@ -6,6 +6,10 @@ on:
   push:
     branches: [security/hardening-auth-and-records]
 
+concurrency:
+  group: disease-prediction-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
