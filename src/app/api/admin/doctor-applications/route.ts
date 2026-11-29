@@ -14,7 +14,7 @@ export async function GET() {
   if (!reviewer) return NextResponse.json({ error: "Administrator access required." }, { status: 403 });
   const applications = await db.collection("doctor_applications").find(
     { status: "pending" },
-    { projection: { _id: 0, userId: 1, userEmail: 1, name: 1, specialization: 1, experience: 1, phone: 1, createdAt: 1 } }
+    { projection: { _id: 0, userId: 1, userEmail: 1, name: 1, specialization: 1, experience: 1, phone: 1, licenseNumber: 1, createdAt: 1 } }
   ).sort({ createdAt: 1 }).toArray();
   return NextResponse.json({ applications });
 }
