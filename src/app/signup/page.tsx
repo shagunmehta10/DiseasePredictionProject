@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth-client";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -11,7 +12,6 @@ export default function SignupPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [role, setRole] = useState("patient");
   const [showPassword, setShowPassword] = useState(false);
 
   const [loading, setLoading] = useState(false);
@@ -27,8 +27,8 @@ export default function SignupPage() {
       return;
     }
 
-    if (password.length < 6) {
-      setError("Password must contain at least 6 characters.");
+    if (password.length < 8) {
+      setError("Password must contain at least 8 characters.");
       return;
     }
 
@@ -40,24 +40,19 @@ export default function SignupPage() {
     setLoading(true);
 
     try {
-      /*
-       * Authentication API will be connected here.
-       * For now this creates a demo local session.
-       */
+      const { error: authError } = await authClient.signUp.email({
+        name: name.trim(),
+        email: email.trim(),
+        password,
+      });
 
-      await new Promise((resolve) => setTimeout(resolve, 800));
-
-      localStorage.setItem("userName", name);
-      localStorage.setItem("userEmail", email);
-      localStorage.setItem("userRole", role);
-      localStorage.setItem("isLoggedIn", "true");
-
-      if (role === "doctor") {
-        router.push("/doctor/dashboard");
-      } else {
-        router.push("/patient/dashboard");
+      if (authError) {
+        setError(authError.message || "Unable to create your account.");
+        return;
       }
-    } catch (err) {
+
+      router.push("/prediction");
+        } catch (err) {
       console.error(err);
       setError("Unable to create your account.");
     } finally {
@@ -143,57 +138,6 @@ export default function SignupPage() {
                   placeholder="you@example.com"
                   className="mt-2 w-full rounded-xl border border-orange-100 px-4 py-3 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
                 />
-              </div>
-
-              {/* Role */}
-              <div>
-                <label className="text-sm font-semibold text-slate-700">
-                  I am a
-                </label>
-
-                <div className="mt-2 grid grid-cols-2 gap-3">
-
-                  <button
-                    type="button"
-                    onClick={() => setRole("patient")}
-                    className={`rounded-xl border p-4 text-left transition ${
-                      role === "patient"
-                        ? "border-orange-400 bg-orange-50"
-                        : "border-slate-200 hover:border-orange-200"
-                    }`}
-                  >
-                    <div className="text-xl">👤</div>
-
-                    <p className="mt-2 font-semibold">
-                      Patient
-                    </p>
-
-                    <p className="mt-1 text-xs text-slate-500">
-                      Track your health
-                    </p>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setRole("doctor")}
-                    className={`rounded-xl border p-4 text-left transition ${
-                      role === "doctor"
-                        ? "border-orange-400 bg-orange-50"
-                        : "border-slate-200 hover:border-orange-200"
-                    }`}
-                  >
-                    <div className="text-xl">🩺</div>
-
-                    <p className="mt-2 font-semibold">
-                      Doctor
-                    </p>
-
-                    <p className="mt-1 text-xs text-slate-500">
-                      Provide healthcare
-                    </p>
-                  </button>
-
-                </div>
               </div>
 
               {/* Password */}
