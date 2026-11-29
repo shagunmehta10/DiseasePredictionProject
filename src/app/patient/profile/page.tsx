@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 export default function PatientProfilePage() {
@@ -11,8 +11,28 @@ export default function PatientProfilePage() {
   const [phone, setPhone] = useState("");
   const [gender, setGender] = useState("");
   const [history, setHistory] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  useEffect(() => {
+    fetch("/api/patient/profile", { cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Unable to load your profile.");
+        const data = await response.json();
+        if (data.profile) {
+          setName(data.profile.name || "");
+          setAge(String(data.profile.age ?? ""));
+          setPhone(data.profile.phone || "");
+          setGender(data.profile.gender || "");
+          setHistory(data.profile.history || "");
+        }
+      })
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!name || !age || !phone || !gender) {
@@ -20,25 +40,29 @@ export default function PatientProfilePage() {
       return;
     }
 
-    localStorage.setItem(
-      "patientProfile",
-      JSON.stringify({
-        name,
-        age,
-        phone,
-        gender,
-        history,
-      })
-    );
+    setSaving(true);
+    setError("");
+    try {
+      const response = await fetch("/api/patient/profile", {
+        method: "PUT", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, age, phone, gender, history }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Unable to save profile.");
+      router.push("/patient/dashboard");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to save profile.");
+    } finally {
+      setSaving(false);
+    }
 
-    router.push("/patient/dashboard");
   };
 
   return (
     <main className="min-h-screen bg-background px-6 py-12">
       <div className="mx-auto max-w-3xl">
         <button
-          onClick={() => router.push("/role")}
+          onClick={() => router.push("/patient/dashboard")}
           className="mb-8 rounded-lg border px-4 py-2"
         >
           ← Back
@@ -58,7 +82,8 @@ export default function PatientProfilePage() {
             experience.
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-8 grid gap-5">
+          {error && <p role="alert" className="mt-4 text-sm text-red-600">{error}</p>}
+          {loading ? <p className="mt-6">Loading profile...</p> : <form onSubmit={handleSubmit} className="mt-8 grid gap-5">
             <input
               className="rounded-lg border bg-background p-3"
               placeholder="Full Name *"
@@ -108,9 +133,9 @@ export default function PatientProfilePage() {
               type="submit"
               className="rounded-lg bg-primary px-5 py-3 font-semibold text-primary-foreground"
             >
-              Save & Continue
+              {saving ? "Saving..." : "Save & Continue"}
             </button>
-          </form>
+          </form>}
         </div>
       </div>
     </main>
