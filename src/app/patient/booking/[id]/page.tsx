@@ -4,9 +4,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 import {
   doctors,
-  Consultation,
-  getConsultations,
-  saveConsultations,
+
 } from "@/lib/medicalData";
 
 export default function BookingPage() {
@@ -46,30 +44,17 @@ export default function BookingPage() {
       return;
     }
 
-    const patientData = localStorage.getItem(
-      "patientProfile"
-    );
+    fetch("/api/consultations", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ doctorId: doctor.id, date, time, reason: reason.trim() }),
+    }).then(async (response) => {
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Unable to book consultation.");
+      router.push(`/patient/booking/${doctor.id}/confirmation`);
+    }).catch((error) => alert(error.message));
+  };
 
-    if (!patientData) {
-      alert("Please create your patient profile first.");
-      router.push("/patient/profile");
-      return;
-    }
 
-    const patient = JSON.parse(patientData);
-
-    const consultation: Consultation = {
-      id: `consultation-${Date.now()}`,
-      doctorId: doctor.id,
-      doctorName: doctor.name,
-      patientName: patient.name,
-      patientPhone: patient.phone,
-      date,
-      time,
-      reason: reason.trim(),
-      status: "pending",
-      createdAt: new Date().toISOString(),
-    };
 
     const consultations = getConsultations();
 
