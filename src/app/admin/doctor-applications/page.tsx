@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-type Application = { userId: string; userEmail: string; name: string; specialization: string; experience: number; phone?: string; createdAt?: string };
+type Application = { userId: string; userEmail: string; name: string; specialization: string; experience: number; phone?: string; licenseNumber: string; createdAt?: string };
 export default function DoctorApplicationsAdminPage() {
   const [items,setItems]=useState<Application[]>([]); const [message,setMessage]=useState(""); const [loading,setLoading]=useState(true);
   async function load(){setLoading(true);try{const r=await fetch("/api/admin/doctor-applications",{cache:"no-store"});const d=await r.json();if(!r.ok)throw new Error(d.error||"Unable to load applications.");setItems(d.applications||[]);setMessage("");}catch(e){setMessage(e instanceof Error?e.message:"Unable to load applications.");}finally{setLoading(false);}}
