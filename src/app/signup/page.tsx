@@ -52,7 +52,7 @@ export default function SignupPage() {
       }
 
       router.push("/prediction");
-        } catch (err) {
+    } catch (err) {
       console.error(err);
       setError("Unable to create your account.");
     } finally {
@@ -70,12 +70,12 @@ export default function SignupPage() {
           {/* Logo */}
           <div className="mb-8 text-center">
 
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-500 text-2xl text-white shadow-lg shadow-orange-100">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-500 text-2xl text-white shadow-lg shadow-teal-100">
               🩺
             </div>
 
             <h1 className="mt-4 text-2xl font-bold text-slate-900">
-              HealthPredict
+              CareFlow
             </h1>
 
             <p className="mt-1 text-sm text-slate-500">
@@ -85,10 +85,10 @@ export default function SignupPage() {
           </div>
 
           {/* Card */}
-          <div className="rounded-3xl border border-orange-100 bg-white p-6 shadow-xl shadow-orange-100/40 md:p-8">
+          <div className="rounded-3xl border border-teal-100 bg-white p-6 shadow-xl shadow-teal-100/40 md:p-8">
 
             <div>
-              <p className="text-sm font-semibold text-orange-500">
+              <p className="text-sm font-semibold text-teal-500">
                 Get started
               </p>
 
@@ -97,7 +97,7 @@ export default function SignupPage() {
               </h2>
 
               <p className="mt-3 text-sm leading-6 text-slate-500">
-                Join HealthPredict and access intelligent healthcare
+                Join CareFlow and access intelligent healthcare
                 tools.
               </p>
             </div>
@@ -121,7 +121,7 @@ export default function SignupPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Enter your full name"
-                  className="mt-2 w-full rounded-xl border border-orange-100 px-4 py-3 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
+                  className="mt-2 w-full rounded-xl border border-teal-100 px-4 py-3 outline-none focus:border-teal-400 focus:ring-4 focus:ring-teal-100"
                 />
               </div>
 
@@ -136,7 +136,7 @@ export default function SignupPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="mt-2 w-full rounded-xl border border-orange-100 px-4 py-3 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
+                  className="mt-2 w-full rounded-xl border border-teal-100 px-4 py-3 outline-none focus:border-teal-400 focus:ring-4 focus:ring-teal-100"
                 />
               </div>
 
@@ -153,13 +153,13 @@ export default function SignupPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Minimum 6 characters"
-                    className="w-full rounded-xl border border-orange-100 px-4 py-3 pr-16 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
+                    className="w-full rounded-xl border border-teal-100 px-4 py-3 pr-16 outline-none focus:border-teal-400 focus:ring-4 focus:ring-teal-100"
                   />
 
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-slate-400 hover:text-orange-500"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-slate-400 hover:text-teal-500"
                   >
                     {showPassword ? "Hide" : "Show"}
                   </button>
@@ -178,14 +178,14 @@ export default function SignupPage() {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-enter your password"
-                  className="mt-2 w-full rounded-xl border border-orange-100 px-4 py-3 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
+                  className="mt-2 w-full rounded-xl border border-teal-100 px-4 py-3 outline-none focus:border-teal-400 focus:ring-4 focus:ring-teal-100"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-xl bg-orange-500 px-5 py-3.5 font-semibold text-white shadow-lg shadow-orange-100 transition hover:bg-orange-600 disabled:opacity-60"
+                className="w-full rounded-xl bg-teal-500 px-5 py-3.5 font-semibold text-white shadow-lg shadow-teal-100 transition hover:bg-teal-600 disabled:opacity-60"
               >
                 {loading
                   ? "Creating account..."
@@ -198,7 +198,7 @@ export default function SignupPage() {
               Already have an account?{" "}
               <Link
                 href="/login"
-                className="font-semibold text-orange-500 hover:text-orange-600"
+                className="font-semibold text-teal-500 hover:text-teal-600"
               >
                 Sign in
               </Link>
