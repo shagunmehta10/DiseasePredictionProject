@@ -4,30 +4,25 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   Consultation,
-  getConsultations,
-  saveConsultations,
 } from "@/lib/medicalData";
 
 export default function PatientConsultationsPage() {
   const router = useRouter();
 
   const [items, setItems] = useState<Consultation[]>([]);
-  const [patientName, setPatientName] = useState("");
+
 
   useEffect(() => {
-    const profile = localStorage.getItem("patientProfile");
-
-    if (profile) {
-      const patient = JSON.parse(profile);
-      setPatientName(patient.name);
-    }
-
-    setItems(getConsultations());
+    fetch("/api/consultations", { cache: "no-store" })
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Unable to load consultations.");
+        setItems(data.consultations || []);
+      })
+      .catch((error) => console.error(error));
   }, []);
 
-  const myBookings = items.filter(
-    (item) => item.patientName === patientName
-  );
+  const myBookings = items;
 
   const cancelBooking = (id: string) => {
     const confirmed = window.confirm(
@@ -36,14 +31,14 @@ export default function PatientConsultationsPage() {
 
     if (!confirmed) return;
 
-    const updated = items.map((item) =>
-      item.id === id
-        ? { ...item, status: "cancelled" as const }
-        : item
-    );
-
-    saveConsultations(updated);
-    setItems(updated);
+    fetch("/api/consultations", {
+      method: "PATCH", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, status: "cancelled" }),
+    }).then(async (response) => {
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Unable to cancel consultation.");
+      setItems((current) => current.map((item) => item.id === id ? { ...item, status: "cancelled" } : item));
+    }).catch((error) => alert(error.message));
   };
 
   return (
