@@ -74,25 +74,3 @@ export type Consultation = {
   createdAt: string;
 };
 
-export function getConsultations(): Consultation[] {
-  if (typeof window === "undefined") {
-    return [];
-  }
-
-  try {
-    return JSON.parse(
-      localStorage.getItem("consultations") || "[]"
-    );
-  } catch {
-    return [];
-  }
-}
-
-export function saveConsultations(
-  consultations: Consultation[]
-) {
-  localStorage.setItem(
-    "consultations",
-    JSON.stringify(consultations)
-  );
-}
