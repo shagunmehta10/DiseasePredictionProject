@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { hasRole } from "@/lib/auth/session";
+import { getSession } from "@/lib/auth/session";
 import client from "@/lib/mongodb";
 
 const db = client.db("prediction_platform");
 async function isReviewer() {
-  const session = await hasRole("patient");
+  const session = await getSession();
   const configured = (process.env.DOCTOR_ADMIN_EMAILS || "").split(",").map(value => value.trim().toLowerCase()).filter(Boolean);
   return session?.user && configured.includes(session.user.email.toLowerCase()) ? session : null;
 }
