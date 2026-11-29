@@ -1,0 +1,27 @@
+name: DiseasePredictionProject CI
+
+on:
+  pull_request:
+    branches: [main, fix/production-ml-api]
+  push:
+    branches: [security/hardening-auth-and-records]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      MONGODB_URI: mongodb://127.0.0.1:27017/prediction_platform
+      BETTER_AUTH_SECRET: ci-only-secret-that-is-not-used-in-production-123456
+      ANTHROPIC_API_KEY: ci-placeholder-key
+      ML_SERVICE_URL: http://127.0.0.1:8000
+      ML_API_KEY: ci-placeholder-key
+      RESEND_API_KEY: ci-placeholder-key
+      RESEND_FROM_EMAIL: CareFlow CI <ci@example.com>
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
