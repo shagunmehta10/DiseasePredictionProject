@@ -22,13 +22,7 @@ export default function ForgotPasswordPage() {
     setLoading(true);
 
     try {
-      /*
-       * Connect your password-reset API here.
-       */
-
-      await new Promise((resolve) => setTimeout(resolve, 800));
-
-      setSent(true);
+      setError("Password reset email is not configured yet. Please contact the site administrator.");
     } catch (err) {
       console.error(err);
       setError("Unable to process your request.");
