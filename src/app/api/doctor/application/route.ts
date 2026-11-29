@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSession, hasRole } from "@/lib/auth/session";
+import { hasRole } from "@/lib/auth/session";
 import client from "@/lib/mongodb";
 
 const db = client.db("prediction_platform");
