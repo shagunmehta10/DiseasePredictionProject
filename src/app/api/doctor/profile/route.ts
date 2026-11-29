@@ -26,6 +26,7 @@ export async function PUT(request: Request) {
     const specialization = typeof value.specialization === "string" ? value.specialization.trim() : "";
     const experience = Number(value.experience);
     const phone = typeof value.phone === "string" ? value.phone.trim() : "";
+    const availability = Array.isArray(value.availability) ? value.availability.filter((slot): slot is string => typeof slot === "string").map(slot => slot.trim()) : [];
     if (name.length < 3 || name.length > 100 || specialization.length < 3 || specialization.length > 80 ||
       !Number.isInteger(experience) || experience < 0 || experience > 70 ||
       (phone && !/^\\+?[0-9 ()-]{7,20}$/.test(phone))) {
@@ -33,7 +34,7 @@ export async function PUT(request: Request) {
     }
     const result = await db.collection("doctor_profiles").updateOne(
       { userId: session.user.id, verified: true },
-      { $set: { name, specialization, experience, phone, updatedAt: new Date() } }
+      { $set: { name, specialization, experience, phone, availability, updatedAt: new Date() } }
     );
     if (!result.matchedCount) return NextResponse.json({ error: "Verified doctor profile not found." }, { status: 404 });
     return NextResponse.json({ success: true });
