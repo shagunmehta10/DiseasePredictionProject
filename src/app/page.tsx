@@ -14,11 +14,9 @@ import {
   Shield,
   ArrowRight,
   Phone,
-  Mic,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Splite } from "@/components/ui/splite";
-import { PromptBoxDemo } from "@/components/ui/demo";
 
 export default function LandingPage() {
   const router = useRouter();
@@ -38,7 +36,7 @@ export default function LandingPage() {
         </div>
         <div className="flex items-center gap-4">
           <Button variant="ghost" className="text-teal-600 hover:text-teal-700 hover:bg-teal-50 hidden sm:flex" onClick={() => router.push("/login")}>Log in</Button>
-          <Button className="bg-teal-600 text-white hover:bg-teal-700 shadow-md shadow-teal-200 rounded-full px-6" onClick={() => router.push("/prediction")}>Book Consult</Button>
+          <Button className="bg-teal-600 text-white hover:bg-teal-700 shadow-md shadow-teal-200 rounded-full px-6" onClick={() => router.push("/login")}>Book Consult</Button>
         </div>
       </nav>
 
@@ -77,9 +75,9 @@ export default function LandingPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
                 <div className="absolute top-4 left-4 bg-black/40 backdrop-blur-md text-white text-xs font-medium px-3 py-1.5 rounded-full flex items-center gap-2"><span className="w-2 h-2 bg-red-500 rounded-full animate-pulse" />12:45</div>
                 <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-4">
-                  <button type="button" aria-label="Video preview" className="w-12 h-12 bg-white/20 hover:bg-white/30 backdrop-blur-md rounded-full flex items-center justify-center text-white transition"><Video className="w-5 h-5" /></button>
-                  <button type="button" aria-label="End call preview" className="w-14 h-14 bg-red-500 hover:bg-red-600 shadow-lg rounded-full flex items-center justify-center text-white transition"><Phone className="w-6 h-6 rotate-[135deg]" /></button>
-                  <button type="button" aria-label="Microphone preview" className="w-12 h-12 bg-white/20 hover:bg-white/30 backdrop-blur-md rounded-full flex items-center justify-center text-white transition"><Mic className="w-5 h-5" /></button>
+                  <div aria-hidden="true" className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white"><Video className="w-5 h-5" /></div>
+                  <div aria-hidden="true" className="w-14 h-14 bg-red-500 shadow-lg rounded-full flex items-center justify-center text-white"><Phone className="w-6 h-6 rotate-[135deg]" /></div>
+                  <div aria-hidden="true" className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white"><Mic className="w-5 h-5" /></div>
                 </div>
               </div>
             </div>
@@ -107,7 +105,7 @@ export default function LandingPage() {
       <section id="specialists" className="py-24 bg-white border-y border-slate-100 relative overflow-hidden">
         <div className="absolute -left-64 top-1/2 -translate-y-1/2 w-96 h-96 bg-blue-50 rounded-full blur-3xl" />
         <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6"><div className="max-w-2xl"><h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Meet our top specialists</h2><p className="text-lg text-slate-600">Our network includes hundreds of board-certified physicians across 50+ specialties, ready to provide expert care.</p></div><Button variant="outline" className="rounded-full gap-2 border-slate-200" onClick={() => router.push("/prediction")}>View Directory<ArrowRight className="w-4 h-4" /></Button></div>
+          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6"><div className="max-w-2xl"><h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Meet our top specialists</h2><p className="text-lg text-slate-600">Our network includes hundreds of board-certified physicians across 50+ specialties, ready to provide expert care.</p></div><Button variant="outline" className="rounded-full gap-2 border-slate-200" onClick={() => router.push("/login")}>View Directory<ArrowRight className="w-4 h-4" /></Button></div>
           <div className="grid md:grid-cols-3 gap-8">
             <SpecialistCard name="Dr. Sarah Jenkins" specialty="Cardiologist" hospital="HeartCare Institute" rating="4.9" reviews="124" image="/doc_2.png" />
             <SpecialistCard name="Dr. Michael Chen" specialty="Primary Care" hospital="Wellness Clinic" rating="5.0" reviews="89" image="/doc_1.png" />
@@ -119,11 +117,10 @@ export default function LandingPage() {
       <section id="tracking" className="py-24 px-6 max-w-7xl mx-auto">
         <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-[2.5rem] overflow-hidden shadow-2xl relative">
           <div className="absolute inset-0 bg-teal-500/5 mix-blend-overlay" />
-          <Splite ratio={0.5} className="flex-col lg:flex-row h-auto lg:h-[600px]" left={<div className="p-12 md:p-16 flex flex-col justify-center h-full relative z-10 text-white"><div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center mb-8 backdrop-blur-md border border-white/10"><Activity className="w-7 h-7 text-teal-400" /></div><h2 className="text-3xl md:text-5xl font-bold mb-6 leading-tight">Track your health<br /><span className="text-teal-400">in your pocket.</span></h2><p className="text-lg text-slate-300 mb-10 max-w-md">Download the CareFlow app to continuously monitor your vitals, chat with your doctors, and manage prescriptions on the go.</p><Button className="w-fit bg-teal-500 hover:bg-teal-600" onClick={() => router.push("/prediction")}>Explore health tools<ArrowRight className="ml-2 h-4 w-4" /></Button></div>} right={<div className="flex h-full items-center justify-center p-10 text-white"><div className="text-center"><HeartPulse className="mx-auto h-20 w-20 text-teal-400" /><p className="mt-4 text-xl font-semibold">Your health, in one place</p><p className="mt-2 text-sm text-slate-300">Start with the symptom checker</p></div></div>} />
+          <Splite ratio={0.5} className="flex-col lg:flex-row h-auto lg:h-[600px]" left={<div className="p-12 md:p-16 flex flex-col justify-center h-full relative z-10 text-white"><div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center mb-8 backdrop-blur-md border border-white/10"><Activity className="w-7 h-7 text-teal-400" /></div><h2 className="text-3xl md:text-5xl font-bold mb-6 leading-tight">Track your health<br /><span className="text-teal-400">in your pocket.</span></h2><p className="text-lg text-slate-300 mb-10 max-w-md">Download the CareFlow app to continuously monitor your vitals, chat with your doctors, and manage prescriptions on the go.</p><Button className="w-fit bg-teal-500 hover:bg-teal-600" onClick={() => router.push("/login")}>Open Health Dashboard<ArrowRight className="ml-2 h-4 w-4" /></Button></div>} right={<div className="flex h-full items-center justify-center p-10 text-white"><div className="text-center"><HeartPulse className="mx-auto h-20 w-20 text-teal-400" /><p className="mt-4 text-xl font-semibold">Your health, in one place</p><p className="mt-2 text-sm text-slate-300">Start with the symptom checker</p></div></div>} />
         </div>
       </section>
 
-      <section id="prediction" className="bg-white py-12"><PromptBoxDemo /></section>
       <footer className="border-t border-slate-200 bg-white px-6 py-8 text-center text-sm text-slate-500"><p>CareFlow is an informational tool and does not provide medical diagnosis. Consult a qualified healthcare professional.</p></footer>
     </div>
   );
