@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   Consultation,
-  getConsultations,
 } from "@/lib/medicalData";
 
 export default function DoctorPatientsPage() {
@@ -13,25 +12,17 @@ export default function DoctorPatientsPage() {
   const [patients, setPatients] = useState<Consultation[]>([]);
 
   useEffect(() => {
-    const consultations = getConsultations();
-
-    // Only show patients who have an accepted consultation
-    const accepted = consultations.filter(
-      (item) => item.status === "accepted"
-    );
-
-    // Remove duplicate patients
-    const uniquePatients = accepted.filter(
-      (item, index, array) =>
-        index ===
-        array.findIndex(
-          (patient) =>
-            patient.patientName === item.patientName &&
-            patient.patientPhone === item.patientPhone
-        )
-    );
-
-    setPatients(uniquePatients);
+    fetch("/api/consultations", { cache: "no-store" })
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Unable to load patients.");
+        const accepted = (data.consultations || []).filter((item: Consultation) => item.status === "accepted");
+        const uniquePatients = accepted.filter((item: Consultation, index: number, array: Consultation[]) =>
+          index === array.findIndex((patient) => patient.patientName === item.patientName && patient.patientPhone === item.patientPhone)
+        );
+        setPatients(uniquePatients);
+      })
+      .catch((error) => console.error(error));
   }, []);
 
   return (
