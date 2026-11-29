@@ -39,7 +39,7 @@ export default function LoginPage() {
       }
 
       router.push("/prediction");
-        } catch (err) {
+    } catch (err) {
       console.error(err);
       setError("Unable to login. Please try again.");
     } finally {
@@ -52,7 +52,7 @@ export default function LoginPage() {
       <div className="grid min-h-screen lg:grid-cols-2">
 
         {/* Left Side */}
-        <div className="hidden bg-gradient-to-br from-orange-500 via-orange-400 to-amber-300 p-12 text-white lg:flex lg:flex-col lg:justify-between">
+        <div className="hidden bg-gradient-to-br from-teal-500 via-teal-400 to-amber-300 p-12 text-white lg:flex lg:flex-col lg:justify-between">
 
           <div>
             <div className="flex items-center gap-3">
@@ -62,17 +62,17 @@ export default function LoginPage() {
 
               <div>
                 <h1 className="text-xl font-bold">
-                  HealthPredict
+                  CareFlow
                 </h1>
 
-                <p className="text-sm text-orange-50">
-                  AI Health Assistant
+                <p className="text-sm text-teal-50">
+                  AI Health Platform
                 </p>
               </div>
             </div>
 
             <div className="mt-24 max-w-lg">
-              <p className="text-sm font-semibold uppercase tracking-wider text-orange-100">
+              <p className="text-sm font-semibold uppercase tracking-wider text-teal-100">
                 Welcome back
               </p>
 
@@ -80,7 +80,7 @@ export default function LoginPage() {
                 Your health journey starts here.
               </h2>
 
-              <p className="mt-6 text-lg leading-8 text-orange-50">
+              <p className="mt-6 text-lg leading-8 text-teal-50">
                 Access your personalized healthcare dashboard,
                 analyze symptoms and connect with healthcare
                 professionals.
@@ -89,7 +89,7 @@ export default function LoginPage() {
           </div>
 
           <div className="rounded-2xl bg-white/10 p-6 backdrop-blur">
-            <p className="text-sm leading-6 text-orange-50">
+            <p className="text-sm leading-6 text-teal-50">
               Your health information should always be reviewed by
               a qualified healthcare professional.
             </p>
@@ -102,23 +102,23 @@ export default function LoginPage() {
 
             {/* Mobile Logo */}
             <div className="mb-10 flex items-center gap-3 lg:hidden">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-500 text-xl text-white">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-500 text-xl text-white">
                 🩺
               </div>
 
               <div>
                 <p className="font-bold">
-                  HealthPredict
+                  CareFlow
                 </p>
 
                 <p className="text-xs text-slate-500">
-                  AI Health Assistant
+                  AI Health Platform
                 </p>
               </div>
             </div>
 
             <div>
-              <p className="text-sm font-semibold text-orange-500">
+              <p className="text-sm font-semibold text-teal-500">
                 Welcome back
               </p>
 
@@ -150,7 +150,7 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="mt-2 w-full rounded-xl border border-orange-100 bg-white px-4 py-3 outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
+                  className="mt-2 w-full rounded-xl border border-teal-100 bg-white px-4 py-3 outline-none transition focus:border-teal-400 focus:ring-4 focus:ring-teal-100"
                 />
               </div>
 
@@ -163,7 +163,7 @@ export default function LoginPage() {
 
                   <Link
                     href="/forgot-password"
-                    className="text-sm font-medium text-orange-500 hover:text-orange-600"
+                    className="text-sm font-medium text-teal-500 hover:text-teal-600"
                   >
                     Forgot password?
                   </Link>
@@ -175,13 +175,13 @@ export default function LoginPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your password"
-                    className="w-full rounded-xl border border-orange-100 bg-white px-4 py-3 pr-16 outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
+                    className="w-full rounded-xl border border-teal-100 bg-white px-4 py-3 pr-16 outline-none transition focus:border-teal-400 focus:ring-4 focus:ring-teal-100"
                   />
 
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-400 hover:text-orange-500"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-400 hover:text-teal-500"
                   >
                     {showPassword ? "Hide" : "Show"}
                   </button>
@@ -192,7 +192,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-xl bg-orange-500 px-5 py-3.5 font-semibold text-white shadow-lg shadow-orange-100 transition hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full rounded-xl bg-teal-500 px-5 py-3.5 font-semibold text-white shadow-lg shadow-teal-100 transition hover:bg-teal-600 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loading ? "Signing in..." : "Sign in"}
               </button>
@@ -213,7 +213,7 @@ export default function LoginPage() {
               Don't have an account?{" "}
               <Link
                 href="/signup"
-                className="font-semibold text-orange-500 hover:text-orange-600"
+                className="font-semibold text-teal-500 hover:text-teal-600"
               >
                 Create an account
               </Link>
