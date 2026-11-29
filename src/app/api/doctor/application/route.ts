@@ -23,9 +23,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Please provide valid professional details." }, { status: 400 });
     }
     const now = new Date();
+    const userEmail = session.user.email;
     await db.collection("doctor_applications").updateOne(
       { userId: session.user.id, status: "pending" },
-      { $set: { userId: session.user.id, name, specialization, experience, licenseNumber, phone, status: "pending", updatedAt: now }, $setOnInsert: { createdAt: now } },
+      { $set: { userId: session.user.id, userEmail, name, specialization, experience, licenseNumber, phone, status: "pending", updatedAt: now }, $setOnInsert: { createdAt: now } },
       { upsert: true }
     );
     return NextResponse.json({ message: "Application submitted for administrator verification." }, { status: 202 });
