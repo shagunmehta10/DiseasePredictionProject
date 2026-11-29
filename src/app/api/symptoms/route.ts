@@ -1,8 +1,14 @@
+import { getSession } from "@/lib/auth/session";
 import { NextResponse } from "next/server";
 
 const ML_SERVICE_URL = process.env.ML_SERVICE_URL?.replace(/\/+$/, "");
 
 export async function GET() {
+  const session = await getSession();
+  if (!session?.user) {
+    return NextResponse.json({ error: "Authentication required." }, { status: 401 });
+  }
+
   if (!ML_SERVICE_URL) {
     return NextResponse.json(
       { error: "ML_SERVICE_URL is not configured on the frontend deployment." },
