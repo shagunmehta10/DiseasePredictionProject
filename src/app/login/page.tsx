@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { authClient } from "@/lib/auth-client";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -26,19 +27,19 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      /*
-       * Replace this section with your existing authentication API
-       * once the backend authentication route is connected.
-       */
+      const { error: authError } = await authClient.signIn.email({
+        email,
+        password,
+        rememberMe: true,
+      });
 
-      await new Promise((resolve) => setTimeout(resolve, 800));
+      if (authError) {
+        setError(authError.message || "Invalid email or password.");
+        return;
+      }
 
-      // Temporary demo login
-      localStorage.setItem("userEmail", email);
-      localStorage.setItem("isLoggedIn", "true");
-
-      router.push("/patient/dashboard");
-    } catch (err) {
+      router.push("/prediction");
+        } catch (err) {
       console.error(err);
       setError("Unable to login. Please try again.");
     } finally {
