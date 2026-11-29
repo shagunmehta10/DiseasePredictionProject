@@ -24,7 +24,7 @@ export async function POST(request: Request) {
     }
     const now = new Date();
     await db.collection("user").updateOne(
-      { id: session.user.id },
+      { email: session.user.email },
       { $set: { role: "doctor", updatedAt: now } }
     );
     await db.collection("doctor_profiles").updateOne(
