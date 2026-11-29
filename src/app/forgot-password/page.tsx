@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import Link from "next/link";
+import { authClient } from "@/lib/auth-client";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -22,10 +23,15 @@ export default function ForgotPasswordPage() {
     setLoading(true);
 
     try {
-      setError("Password reset email is not configured yet. Please contact the site administrator.");
+      const { error: resetError } = await authClient.requestPasswordReset({
+        email: email.trim(),
+        redirectTo: `${window.location.origin}/reset-password`,
+      });
+      if (resetError) throw new Error(resetError.message || "Unable to send reset instructions.");
+      setSent(true);
     } catch (err) {
       console.error(err);
-      setError("Unable to process your request.");
+      setError(err instanceof Error ? err.message : "Unable to process your request.");
     } finally {
       setLoading(false);
     }
