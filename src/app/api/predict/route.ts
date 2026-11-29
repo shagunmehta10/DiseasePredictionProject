@@ -1,14 +1,19 @@
 import { NextResponse } from "next/server";
 
-const ML_SERVICE_URL =
-  process.env.ML_SERVICE_URL || "http://127.0.0.1:8000";
-
-const ML_API_KEY =
-  process.env.ML_API_KEY || "super-secret-ml-key";
+const ML_SERVICE_URL = process.env.ML_SERVICE_URL?.replace(/\/+$/, "");
+const ML_API_KEY = process.env.ML_API_KEY;
 
 export async function POST(req: Request) {
+  if (!ML_SERVICE_URL || !ML_API_KEY) {
+    console.error("ML_SERVICE_URL or ML_API_KEY is missing from the frontend environment.");
+    return NextResponse.json(
+      { error: "The prediction service is not configured. Please contact the site administrator." },
+      { status: 503 }
+    );
+  }
+
   try {
-    const body = await req.json();
+    const body: unknown = await req.json();
 
     const response = await fetch(`${ML_SERVICE_URL}/predict`, {
       method: "POST",
@@ -17,24 +22,51 @@ export async function POST(req: Request) {
         Authorization: `Bearer ${ML_API_KEY}`,
       },
       body: JSON.stringify(body),
+      cache: "no-store",
+      signal: AbortSignal.timeout(30000),
     });
 
-    const data = await response.json();
+    const contentType = response.headers.get("content-type") || "";
+    const data = contentType.includes("application/json")
+      ? await response.json()
+      : null;
 
     if (!response.ok) {
+      console.error("ML prediction service returned:", response.status);
       return NextResponse.json(
-        { error: data?.detail || "Prediction failed" },
-        { status: response.status }
+        { error: data?.detail || data?.error || "The prediction service rejected the request." },
+        { status: response.status >= 500 ? 502 : response.status }
       );
     }
 
-    return NextResponse.json(data);
+    if (
+      !data ||
+      typeof data.disease !== "string" ||
+      typeof data.confidence !== "number" ||
+      !Number.isFinite(data.confidence) ||
+      data.confidence < 0 ||
+      data.confidence > 1
+    ) {
+      console.error("ML prediction service returned an invalid payload.");
+      return NextResponse.json(
+        { error: "The prediction service returned an invalid result." },
+        { status: 502 }
+      );
+    }
+
+    return NextResponse.json(data, {
+      headers: { "Cache-Control": "no-store" },
+    });
   } catch (error) {
     console.error("Prediction API Error:", error);
-
+    const timedOut = error instanceof Error && error.name === "TimeoutError";
     return NextResponse.json(
-      { error: "Unable to connect to ML service" },
-      { status: 500 }
+      {
+        error: timedOut
+          ? "The prediction service took too long to respond. Please try again."
+          : "Unable to connect to the prediction service.",
+      },
+      { status: 502 }
     );
   }
 }
