@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Consultation } from "@/lib/medicalData";
+import LogoutButton from "@/components/logout-button";
 
 export default function PatientDashboardPage() {
   const router = useRouter();
@@ -30,10 +31,6 @@ export default function PatientDashboardPage() {
       (item.status === "pending" || item.status === "accepted")
   );
 
-  const handleLogout = () => {
-    localStorage.removeItem("patientProfile");
-    router.push("/role");
-  };
 
   return (
     <main className="min-h-screen bg-background px-6 py-10">
@@ -328,13 +325,7 @@ export default function PatientDashboardPage() {
         </div>
 
         {/* Logout */}
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="mt-8 rounded-lg border px-5 py-3"
-        >
-          ← Logout
-        </button>
+        <LogoutButton />
 
       </div>
     </main>
