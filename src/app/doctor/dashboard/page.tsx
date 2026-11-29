@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import LogoutButton from "@/components/logout-button";
 
 export default function DoctorDashboardPage() {
   const router = useRouter();
@@ -53,6 +54,7 @@ export default function DoctorDashboardPage() {
             </p>
           </button>
         </div>
+        <LogoutButton />
       </div>
     </main>
   );
