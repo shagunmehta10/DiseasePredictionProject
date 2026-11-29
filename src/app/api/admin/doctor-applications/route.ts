@@ -40,7 +40,7 @@ export async function PATCH(request: Request) {
       await db.collection("doctor_profiles").updateOne(
         { userId },
         { $set: {
-          userId, doctorId: `doctor-${userId}`, name: application.name,
+          userId, doctorId: crypto.randomUUID(), name: application.name,
           specialization: application.specialization, experience: application.experience,
           phone: application.phone || "", licenseNumber: application.licenseNumber,
           verified: true, availability: [], updatedAt: new Date()
