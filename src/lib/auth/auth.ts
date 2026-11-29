@@ -34,7 +34,7 @@ export const auth = betterAuth({
           from,
           to: [user.email],
           subject: "Reset your CareFlow password",
-          html: `<p>Hello ${user.name || "there"},</p><p>Use the secure link below to reset your password. This link expires automatically.</p><p><a href="${url}">Reset my password</a></p><p>If you did not request this, you can ignore this email.</p>`,
+          text: `Hello ${user.name || "there"},\n\nUse this secure link to reset your CareFlow password: ${url}\n\nIf you did not request this, you can ignore this email.`,
         }),
       });
       if (!response.ok) {
