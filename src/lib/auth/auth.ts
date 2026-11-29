@@ -7,6 +7,13 @@ export const auth = betterAuth({
   // Do not await client.connect() while this module is being imported.
   database: mongodbAdapter(client.db("prediction_platform")),
 
+  user: {
+    additionalFields: {
+      // New accounts are patients by default. This field cannot be set by signup clients.
+      role: { type: "string", required: false, defaultValue: "patient", input: false },
+    },
+  },
+
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: false,
