@@ -31,7 +31,7 @@ export default function BookingPage() {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Unable to book consultation.");
-      router.push(`/patient/booking/${doctor.id}/confirmation`);
+      router.push(`/patient/booking/${doctor.id}/confirmation?id=${encodeURIComponent(data.consultation.id)}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to book consultation.");
     } finally {
