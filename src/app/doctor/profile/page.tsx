@@ -1,138 +1,55 @@
-﻿"use client";
+"use client";
 
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState, FormEvent } from "react";
 
 export default function DoctorProfilePage() {
-const router = useRouter();
+  const [name, setName] = useState("");
+  const [specialization, setSpecialization] = useState("");
+  const [experience, setExperience] = useState("");
+  const [phone, setPhone] = useState("");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
 
-const [name, setName] = useState("");
-const [specialization, setSpecialization] = useState("");
-const [experience, setExperience] = useState("");
-const [license, setLicense] = useState("");
-const [phone, setPhone] = useState("");
+  useEffect(() => {
+    fetch("/api/doctor/profile", { cache: "no-store" })
+      .then(async response => {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Unable to load profile.");
+        setName(data.profile.name || "");
+        setSpecialization(data.profile.specialization || "");
+        setExperience(String(data.profile.experience ?? ""));
+        setPhone(data.profile.phone || "");
+      })
+      .catch(error => setMessage(error instanceof Error ? error.message : "Unable to load profile."))
+      .finally(() => setLoading(false));
+  }, []);
 
-const handleContinue = (e: React.FormEvent) => {
-e.preventDefault();
+  async function save(event: FormEvent) {
+    event.preventDefault(); setSaving(true); setMessage("");
+    try {
+      const response = await fetch("/api/doctor/profile", {
+        method: "PUT", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, specialization, experience, phone }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Unable to save profile.");
+      setMessage("Professional profile updated.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Unable to save profile.");
+    } finally { setSaving(false); }
+  }
 
-router.push("/doctor/dashboard");
-
-};
-
-return ( <main className="min-h-screen bg-background px-6 py-12"> <div className="mx-auto max-w-2xl"> <div className="mb-8"> <p className="text-sm font-medium text-primary">Doctor Account</p>
-
-      <h1 className="mt-2 text-4xl font-bold tracking-tight">
-        Create your professional profile
-      </h1>
-
-      <p className="mt-3 text-muted-foreground">
-        Add your professional information so patients can find and
-        consult with you.
-      </p>
-    </div>
-
-    <form
-      onSubmit={handleContinue}
-      className="rounded-2xl border border-border bg-card p-6 shadow-sm md:p-8"
-    >
-      <div className="space-y-6">
-        <div>
-          <label className="mb-2 block text-sm font-medium">
-            Full name
-          </label>
-
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Dr. John Doe"
-            required
-            className="w-full rounded-xl border border-input bg-background px-4 py-3 outline-none focus:ring-2 focus:ring-primary"
-          />
-        </div>
-
-        <div>
-          <label className="mb-2 block text-sm font-medium">
-            Specialization
-          </label>
-
-          <select
-            value={specialization}
-            onChange={(e) => setSpecialization(e.target.value)}
-            required
-            className="w-full rounded-xl border border-input bg-background px-4 py-3 outline-none focus:ring-2 focus:ring-primary"
-          >
-            <option value="">Select specialization</option>
-            <option value="general-physician">General Physician</option>
-            <option value="dermatologist">Dermatologist</option>
-            <option value="cardiologist">Cardiologist</option>
-            <option value="neurologist">Neurologist</option>
-            <option value="pediatrician">Pediatrician</option>
-            <option value="psychiatrist">Psychiatrist</option>
-            <option value="orthopedic">Orthopedic</option>
-            <option value="gynecologist">Gynecologist</option>
-            <option value="other">Other</option>
-          </select>
-        </div>
-
-        <div className="grid gap-6 md:grid-cols-2">
-          <div>
-            <label className="mb-2 block text-sm font-medium">
-              Years of experience
-            </label>
-
-            <input
-              type="number"
-              min="0"
-              max="70"
-              value={experience}
-              onChange={(e) => setExperience(e.target.value)}
-              placeholder="5"
-              required
-              className="w-full rounded-xl border border-input bg-background px-4 py-3 outline-none focus:ring-2 focus:ring-primary"
-            />
-          </div>
-
-          <div>
-            <label className="mb-2 block text-sm font-medium">
-              Medical license number
-            </label>
-
-            <input
-              type="text"
-              value={license}
-              onChange={(e) => setLicense(e.target.value)}
-              placeholder="License number"
-              required
-              className="w-full rounded-xl border border-input bg-background px-4 py-3 outline-none focus:ring-2 focus:ring-primary"
-            />
-          </div>
-        </div>
-
-        <div>
-          <label className="mb-2 block text-sm font-medium">
-            Phone number
-          </label>
-
-          <input
-            type="tel"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            placeholder="Enter your phone number"
-            className="w-full rounded-xl border border-input bg-background px-4 py-3 outline-none focus:ring-2 focus:ring-primary"
-          />
-        </div>
-
-        <button
-          type="submit"
-          className="w-full rounded-xl bg-primary px-6 py-3 font-medium text-primary-foreground transition-opacity hover:opacity-90"
-        >
-          Continue to Doctor Dashboard
-        </button>
-      </div>
-    </form>
-  </div>
-</main>
-
-);
+  return <main className="min-h-screen bg-background px-6 py-12"><div className="mx-auto max-w-2xl">
+    <h1 className="text-3xl font-bold">My Professional Profile</h1>
+    <p className="mt-3 text-muted-foreground">Your verified professional details.</p>
+    {message && <p role="status" className="mt-5 rounded-lg border p-3">{message}</p>}
+    {loading ? <p className="mt-6">Loading profile...</p> : <form onSubmit={save} className="mt-7 grid gap-5 rounded-2xl border bg-card p-8">
+      <label className="grid gap-2">Full name<input required value={name} onChange={e=>setName(e.target.value)} className="rounded-lg border p-3"/></label>
+      <label className="grid gap-2">Specialization<input required value={specialization} onChange={e=>setSpecialization(e.target.value)} className="rounded-lg border p-3"/></label>
+      <label className="grid gap-2">Years of experience<input required type="number" min="0" max="70" value={experience} onChange={e=>setExperience(e.target.value)} className="rounded-lg border p-3"/></label>
+      <label className="grid gap-2">Phone<input value={phone} onChange={e=>setPhone(e.target.value)} className="rounded-lg border p-3"/></label>
+      <button disabled={saving} className="rounded-lg bg-primary p-3 font-semibold text-primary-foreground">{saving ? "Saving..." : "Save profile"}</button>
+    </form>}
+  </div></main>;
 }
