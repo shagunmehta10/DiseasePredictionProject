@@ -1,9 +1,15 @@
+import { getSession } from "@/lib/auth/session";
 import { NextResponse } from "next/server";
 
 const ML_SERVICE_URL = process.env.ML_SERVICE_URL?.replace(/\/+$/, "");
 const ML_API_KEY = process.env.ML_API_KEY;
 
 export async function POST(req: Request) {
+  const session = await getSession();
+  if (!session?.user) {
+    return NextResponse.json({ error: "Authentication required." }, { status: 401 });
+  }
+
   if (!ML_SERVICE_URL || !ML_API_KEY) {
     console.error("ML_SERVICE_URL or ML_API_KEY is missing from the frontend environment.");
     return NextResponse.json(
@@ -14,6 +20,20 @@ export async function POST(req: Request) {
 
   try {
     const body: unknown = await req.json();
+    if (
+      !body || typeof body !== "object" ||
+      !Number.isInteger((body as { age?: unknown }).age) ||
+      (body as { age: number }).age < 0 ||
+      (body as { age: number }).age > 120 ||
+      !Array.isArray((body as { symptoms?: unknown }).symptoms) ||
+      (body as { symptoms: unknown[] }).symptoms.length < 1 ||
+      (body as { symptoms: unknown[] }).symptoms.length > 30 ||
+      !(body as { symptoms: unknown[] }).symptoms.every(
+        (item) => typeof item === "string" && item.length <= 80
+      )
+    ) {
+      return NextResponse.json({ error: "Invalid age or symptoms." }, { status: 400 });
+    }
 
     const response = await fetch(`${ML_SERVICE_URL}/predict`, {
       method: "POST",

@@ -51,7 +51,7 @@ export default function SignupPage() {
         return;
       }
 
-      router.push("/prediction");
+      router.push("/patient/dashboard");
     } catch (err) {
       console.error(err);
       setError("Unable to create your account.");
@@ -193,6 +193,8 @@ export default function SignupPage() {
               </button>
 
             </form>
+
+            <p className="mt-5 text-center text-sm text-slate-500">Are you a medical professional? <Link href="/doctor-application" className="font-semibold text-teal-500 hover:text-teal-600">Apply for doctor access</Link></p>
 
             <p className="mt-7 text-center text-sm text-slate-500">
               Already have an account?{" "}
