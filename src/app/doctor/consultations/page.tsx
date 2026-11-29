@@ -4,8 +4,6 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   Consultation,
-  getConsultations,
-  saveConsultations,
 } from "@/lib/medicalData";
 
 export default function DoctorConsultationsPage() {
@@ -14,21 +12,27 @@ export default function DoctorConsultationsPage() {
   const [consultations, setConsultations] = useState<Consultation[]>([]);
 
   useEffect(() => {
-    setConsultations(getConsultations());
+    fetch("/api/consultations", { cache: "no-store" })
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Unable to load consultations.");
+        setConsultations(data.consultations || []);
+      })
+      .catch((error) => console.error(error));
   }, []);
 
   const updateStatus = (
     id: string,
     status: "accepted" | "rejected"
   ) => {
-    const updated = consultations.map((item) =>
-      item.id === id
-        ? { ...item, status }
-        : item
-    );
-
-    saveConsultations(updated);
-    setConsultations(updated);
+    fetch("/api/consultations", {
+      method: "PATCH", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, status }),
+    }).then(async (response) => {
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Unable to update consultation.");
+      setConsultations((current) => current.map((item) => item.id === id ? { ...item, status } : item));
+    }).catch((error) => alert(error.message));
   };
 
   const pending = consultations.filter(
