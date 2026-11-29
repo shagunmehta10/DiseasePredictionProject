@@ -51,7 +51,7 @@ export default function SignupPage() {
         return;
       }
 
-      router.push("/prediction");
+      router.push("/patient/dashboard");
     } catch (err) {
       console.error(err);
       setError("Unable to create your account.");
