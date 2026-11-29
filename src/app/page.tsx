@@ -55,7 +55,7 @@ export default function LandingPage() {
             <h1 className="text-5xl md:text-6xl font-extrabold leading-tight text-slate-900">Your health,<br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-blue-600">anywhere you are.</span></h1>
             <p className="text-lg text-slate-600 leading-relaxed max-w-xl">Connect with top-rated specialists via secure video consultations, track your vital metrics, and manage your health journey—all from one beautifully simple platform.</p>
             <div className="flex flex-wrap gap-4">
-              <Button size="lg" className="bg-teal-600 hover:bg-teal-700 shadow-lg shadow-teal-200/50 rounded-full h-14 px-8 text-lg" onClick={() => router.push("/prediction")}>Find a Doctor</Button>
+              <Button size="lg" className="bg-teal-600 hover:bg-teal-700 shadow-lg shadow-teal-200/50 rounded-full h-14 px-8 text-lg" onClick={() => router.push("/login")}>Find a Doctor</Button>
               <Button size="lg" variant="outline" className="h-14 px-8 rounded-full text-lg border-slate-200 bg-white/50 hover:bg-white hover:text-teal-700 shadow-sm gap-2" onClick={() => document.getElementById("services")?.scrollIntoView({ behavior: "smooth" })}><Play className="w-5 h-5 fill-teal-600 text-teal-600" />See how it works</Button>
             </div>
             <div className="flex items-center gap-4 pt-4">
