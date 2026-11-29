@@ -29,7 +29,7 @@ export async function PUT(request: Request) {
     const availability = Array.isArray(value.availability) ? value.availability.filter((slot): slot is string => typeof slot === "string").map(slot => slot.trim()) : [];
     if (name.length < 3 || name.length > 100 || specialization.length < 3 || specialization.length > 80 ||
       !Number.isInteger(experience) || experience < 0 || experience > 70 ||
-      (phone && !/^\\+?[0-9 ()-]{7,20}$/.test(phone))) {
+      (phone && !/^\\+?[0-9 ()-]{7,20}$/.test(phone)) || availability.length > 20 || availability.some(slot => slot.length < 2 || slot.length > 40)) {
       return NextResponse.json({ error: "Please provide valid professional details." }, { status: 400 });
     }
     const result = await db.collection("doctor_profiles").updateOne(
