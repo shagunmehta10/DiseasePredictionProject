@@ -14,6 +14,7 @@ import {
   Shield,
   ArrowRight,
   Phone,
+  Mic,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Splite } from "@/components/ui/splite";
