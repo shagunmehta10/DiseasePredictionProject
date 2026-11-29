@@ -9,7 +9,7 @@ export async function GET() {
   if (session?.user) {
     const items = await db.collection("consultations").find(
       { patientUserId: session.user.id },
-      { projection: { _id: 0, patientUserId: 0 } }
+      { projection: { _id: 0, patientUserId: 0, doctorUserId: 0 } }
     ).sort({ createdAt: -1 }).toArray();
     return NextResponse.json({ consultations: items });
   }
