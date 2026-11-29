@@ -12,22 +12,17 @@ export default function PatientDashboardPage() {
   const [consultations, setConsultations] = useState<Consultation[]>([]);
 
   useEffect(() => {
-    const profile = localStorage.getItem("patientProfile");
-
-    if (profile) {
-      setPatient(JSON.parse(profile));
-    }
-
-    const stored = localStorage.getItem("consultations");
-
-    if (stored) {
-      setConsultations(JSON.parse(stored));
-    }
+    Promise.all([
+      fetch("/api/patient/profile", { cache: "no-store" }).then((r) => r.json()),
+      fetch("/api/consultations", { cache: "no-store" }).then((r) => r.json()),
+    ]).then(([profileData, consultationData]) => {
+      setPatient(profileData.profile || null);
+      setConsultations(consultationData.consultations || []);
+    }).catch((error) => console.error("Unable to load patient dashboard:", error));
   }, []);
 
   const upcoming = consultations.filter(
     (item) =>
-      item.patientName === patient?.name &&
       (item.status === "pending" || item.status === "accepted")
   );
 
