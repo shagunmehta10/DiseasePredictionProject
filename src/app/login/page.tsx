@@ -38,7 +38,9 @@ export default function LoginPage() {
         return;
       }
 
-      router.push("/prediction");
+      const roleResponse = await fetch("/api/account/role", { cache: "no-store" });
+      const roleData = await roleResponse.json();
+      router.push(roleResponse.ok && roleData.role === "doctor" ? "/doctor/dashboard" : "/patient/dashboard");
     } catch (err) {
       console.error(err);
       setError("Unable to login. Please try again.");
