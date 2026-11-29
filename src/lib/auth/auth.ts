@@ -50,5 +50,7 @@ export const auth = betterAuth({
     "http://localhost:3000",
     "https://disease-prediction-project-nu.vercel.app",
     ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : []),
+    ...(process.env.VERCEL_BRANCH_URL ? [`https://${process.env.VERCEL_BRANCH_URL}`] : []),
+    "https://disease-prediction-project-git-4c9ef5-shaguns-projects-7b2beb68.vercel.app",
   ],
 });
