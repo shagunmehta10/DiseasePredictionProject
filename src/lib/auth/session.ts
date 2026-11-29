@@ -9,5 +9,7 @@ export async function hasRole(expectedRole: "patient" | "doctor") {
   const session = await getSession();
   if (!session?.user) return null;
   const role = (session.user as typeof session.user & { role?: string }).role;
-  return role === expectedRole ? session : null;
+  // Accounts created before role metadata was introduced are treated as patients.
+  // Doctor access is granted only by an explicit trusted approval.
+  return (role ?? "patient") === expectedRole ? session : null;
 }
