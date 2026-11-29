@@ -39,9 +39,13 @@ export async function POST(request: Request) {
     if (!doctor || typeof doctor.userId !== "string") {
       return NextResponse.json({ error: "This doctor is not currently accepting online bookings." }, { status: 409 });
     }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < new Date().toISOString().slice(0, 10) ||
-      typeof doctor.availability !== "undefined" && Array.isArray(doctor.availability) && !doctor.availability.includes(time) ||
-      !time || reason.length < 5 || reason.length > 2000) {
+    const parsedDate = new Date(\`\${date}T00:00:00.000Z\`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+      Number.isNaN(parsedDate.getTime()) ||
+      parsedDate.toISOString().slice(0, 10) !== date ||
+      date < new Date().toISOString().slice(0, 10) ||
+      !Array.isArray(doctor.availability) || !doctor.availability.includes(time) ||
+      reason.length < 5 || reason.length > 2000) {
       return NextResponse.json({ error: "Please provide a valid date, time and consultation reason." }, { status: 400 });
     }
     const profile = await db.collection("patient_profiles").findOne({ userId: session.user.id });
