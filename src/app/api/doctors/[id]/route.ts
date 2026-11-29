@@ -7,7 +7,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   if (!session?.user) return NextResponse.json({ error: "Patient access required." }, { status: 403 });
   const { id } = await params;
   const doctor = await client.db("prediction_platform").collection("doctor_profiles").findOne(
-    { doctorId: id, verified: true },
+    { doctorId: id, verified: true, availability: { $exists: true, $ne: [] } },
     { projection: { _id: 0, userId: 0, licenseNumber: 0 } }
   );
   if (!doctor) return NextResponse.json({ error: "Verified doctor not found." }, { status: 404 });
