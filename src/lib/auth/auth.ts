@@ -1,10 +1,10 @@
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
-import clientPromise from "@/lib/mongodb";
-
-const client = await clientPromise;
+import client from "@/lib/mongodb";
 
 export const auth = betterAuth({
+  // MongoDB connects lazily when the adapter performs its first operation.
+  // Do not await client.connect() while this module is being imported.
   database: mongodbAdapter(client.db("prediction_platform")),
 
   emailAndPassword: {
